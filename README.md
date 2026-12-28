@@ -36,7 +36,7 @@ Building this project helped me practise:
 
 ## 🌐 Live Demo
 
-Play the game: 
+Play the game: https://srushtinavale-02.github.io/Number-Addition-Game/ 
 
 ## 👩‍💻 Author
 
