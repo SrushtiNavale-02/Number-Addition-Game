@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add the Numbers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="game-page">
+
+        <div class="decoration decoration-one">✿</div>
+        <div class="decoration decoration-two">✧</div>
+        <div class="decoration decoration-three">＋</div>
+        <div class="decoration decoration-four">♡</div>
+
+        <div class="game-content">
+
+            <div class="illustration-container">
+                <img
+                    src="Cat&Girl.png"
+                    class="image"
+                    alt="Math learning illustration"
+                >
+            </div>
+
+            <div class="game-card">
+
+                <h1 class="game-heading">✿ Add the Numbers ✿</h1>
+
+                <div class="equation">
+                    <span class="number" id="firstNumber"></span>
+
+                    <span class="operator">+</span>
+
+                    <span class="number" id="secondNumber"></span>
+
+                    <span class="operator">=</span>
+
+                    <input
+                        class="user-input"
+                        type="text"
+                        id="userInput"
+                        aria-label="Enter the sum"
+                    >
+                </div>
+
+                <div class="button-container">
+                    <button
+                        id="checkButton"
+                        class="check-button"
+                        onclick="checkResult()"
+                    >
+                        Check
+                    </button>
+
+                    <button
+                        id="restartButton"
+                        class="restart-button"
+                        onclick="restartGame()"
+                    >
+                        Restart
+                    </button>
+                </div>
+
+                <p class="game-result" id="gameResult"></p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-decoration">made with a little love ♡</div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

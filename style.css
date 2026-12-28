@@ -1,0 +1,360 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Nunito", sans-serif;
+}
+
+.game-page {
+    min-height: 100vh;
+    background-color: #fff9f4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background decorations */
+
+.game-page::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 220px;
+    background-color: #eee4ff;
+    border-radius: 45% 55% 65% 35%;
+    top: -100px;
+    left: -100px;
+    transform: rotate(-25deg);
+}
+
+.game-page::after {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 180px;
+    background-color: #e9dcff;
+    border-radius: 50% 50% 0 0;
+    bottom: -110px;
+    right: -80px;
+}
+
+.decoration {
+    position: absolute;
+    color: #c5a9ed;
+    font-size: 35px;
+    z-index: 0;
+}
+
+.decoration-one {
+    top: 15%;
+    left: 12%;
+}
+
+.decoration-two {
+    top: 25%;
+    right: 15%;
+    color: #f1ce83;
+}
+
+.decoration-three {
+    bottom: 20%;
+    left: 8%;
+}
+
+.decoration-four {
+    bottom: 15%;
+    right: 12%;
+    color: #e9b9d0;
+}
+
+/* Main content */
+
+.game-content {
+    width: 100%;
+    max-width: 850px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Illustration */
+
+.illustration-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: -55.5px;
+}
+
+.image {
+    max-width: 100%;
+    max-height: 250px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Game card */
+
+.game-card {
+    background-color: #fffdfb;
+    border: 2px solid #dfcdf8;
+    border-radius: 30px;
+    padding: 35px 30px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(139, 105, 190, 0.12);
+}
+
+.game-heading {
+    display: inline-block;
+    font-family: "Quicksand", sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: #65468f;
+    background-color: #f0e6ff;
+    padding: 12px 25px;
+    border-radius: 30px;
+    margin: 0 0 35px;
+}
+
+/* Addition equation */
+
+.equation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.number {
+    min-width: 105px;
+    padding: 15px;
+    background-color: #f5effd;
+    border: 2px solid #dfcdf8;
+    border-radius: 18px;
+    color: #65468f;
+    font-family: "Quicksand", sans-serif;
+    font-size: 35px;
+    font-weight: 700;
+    box-shadow: 0 4px 8px rgba(139, 105, 190, 0.08);
+}
+
+.operator {
+    color: #a987d5;
+    font-size: 35px;
+    font-weight: 700;
+}
+
+.user-input {
+    width: 150px;
+    height: 70px;
+    border: 2px dashed #c5a9ed;
+    border-radius: 18px;
+    background-color: #f8f3ff;
+    color: #65468f;
+    font-family: "Quicksand", sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+}
+
+.user-input:focus {
+    border-style: solid;
+    border-color: #9874ce;
+    background-color: #ffffff;
+}
+
+/* Buttons */
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.check-button,
+.restart-button {
+    min-width: 155px;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-family: "Nunito", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.check-button {
+    background-color: #9874ce;
+    color: #ffffff;
+    border: 2px solid #9874ce;
+    box-shadow: 0 5px 10px rgba(139, 105, 190, 0.2);
+}
+
+.restart-button {
+    background-color: #ffffff;
+    color: #7653a9;
+    border: 2px solid #cdb8ed;
+}
+
+.check-button:hover {
+    background-color: #8059bb;
+    transform: translateY(-2px);
+}
+
+.restart-button:hover {
+    background-color: #f4edff;
+    transform: translateY(-2px);
+}
+
+/* Result message */
+
+.game-result {
+    display: none;
+    width: fit-content;
+    max-width: 100%;
+    margin: 25px auto 0;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.game-result.success {
+    display: block;
+    color: #527148;
+    background-color: #e9f2df;
+}
+
+.game-result.try-again {
+    display: block;
+    color: #8d5365;
+    background-color: #fce8ed;
+}
+
+/* Footer */
+
+.footer-decoration {
+    position: relative;
+    z-index: 1;
+    margin-top: 25px;
+    color: #aa91c9;
+    font-family: "Quicksand", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+    .game-content {
+        max-width: 620px;
+    }
+
+    .image {
+        max-height: 190px;
+    }
+
+    .game-card {
+        padding: 30px 20px;
+    }
+
+    .equation {
+        gap: 10px;
+    }
+
+    .number {
+        min-width: 85px;
+        font-size: 30px;
+    }
+
+    .user-input {
+        width: 115px;
+        height: 65px;
+    }
+
+    .operator {
+        font-size: 30px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .game-page {
+        padding: 25px 12px;
+    }
+
+    .image {
+        max-height: 145px;
+    }
+
+    .game-card {
+        padding: 25px 12px;
+        border-radius: 22px;
+    }
+
+    .game-heading {
+        font-size: 19px;
+        padding: 10px 15px;
+        margin-bottom: 25px;
+    }
+
+    .equation {
+        gap: 7px;
+    }
+
+    .number {
+        min-width: 55px;
+        padding: 12px 5px;
+        font-size: 24px;
+        border-radius: 13px;
+    }
+
+    .operator {
+        font-size: 23px;
+    }
+
+    .user-input {
+        width: 75px;
+        height: 53px;
+        font-size: 24px;
+        border-radius: 13px;
+    }
+
+    .button-container {
+        gap: 10px;
+        margin-top: 28px;
+    }
+
+    .check-button,
+    .restart-button {
+        min-width: 0;
+        flex: 1;
+        padding: 12px 10px;
+        font-size: 16px;
+    }
+
+    .game-result {
+        font-size: 14px;
+        padding: 10px 13px;
+    }
+
+    .decoration {
+        font-size: 24px;
+    }
+
+    .footer-decoration {
+        font-size: 12px;
+    }
+}
